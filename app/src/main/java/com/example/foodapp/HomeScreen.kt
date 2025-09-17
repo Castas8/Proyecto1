@@ -28,11 +28,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import coil.compose.AsyncImage
-import coil.compose.rememberAsyncImagePainter // Mantener si RestaurantItem lo usa
-
-// =================================================================================
-// 🚀 HOMESCREEN CORREGIDO Y MEJORADO
-// =================================================================================
+import coil.compose.rememberAsyncImagePainter
 
 @Composable
 fun HomeScreen(userName: String, onLogout: () -> Unit) {
@@ -46,7 +42,6 @@ fun HomeScreen(userName: String, onLogout: () -> Unit) {
                 .padding(horizontal = 20.dp, vertical = 30.dp)
         ) {
 
-            // Header: saludo + logout
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -118,14 +113,12 @@ fun HomeScreen(userName: String, onLogout: () -> Unit) {
             Text("Nuestras mejores comidas", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold, color = Color.Black.copy(alpha = 0.7f)))
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Grid of recommended foods
             // 3. Eliminamos el Box y el .weight(1f) ya que el padre tiene scroll
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
-                // Usar height en lugar de fillMaxSize para que se adapte al contenido
-                modifier = Modifier.heightIn(max = 2000.dp) // Limite alto solo como precaución
+                modifier = Modifier.heightIn(max = 2000.dp)
                     .fillMaxWidth(),
-                userScrollEnabled = false, // Deshabilitar el scroll interno, lo maneja el padre
+                userScrollEnabled = false,
                 content = {
                     items(SampleData.foods.size) { idx ->
                         val food = SampleData.foods[idx]
@@ -183,7 +176,6 @@ fun Restaurant(restaurant: Restaurant) {
     }
 }
 
-// Suponiendo la existencia de la clase de datos 'Food'
 @Composable
 fun FoodCard(food: Food) {
     Card(
@@ -195,7 +187,7 @@ fun FoodCard(food: Food) {
     ) {
         Column(modifier = Modifier.padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
 
-            // 2. MEJORA: Usar AsyncImage directamente
+
             Box(
                 modifier = Modifier
                     .height(100.dp)
@@ -213,7 +205,7 @@ fun FoodCard(food: Food) {
                     contentScale = ContentScale.Crop
                 )
 
-                // Price badge
+
                 Box(
                     modifier = Modifier
                         .padding(6.dp)
